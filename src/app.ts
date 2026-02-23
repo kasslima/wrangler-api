@@ -4,7 +4,7 @@ import healthRoutes from './features/health/health.routes'
 
 export const app = new OpenAPIHono()
 
-app.doc('/doc', {
+app.doc('/docs.json', {
   openapi: '3.0.0',
   info: {
     title: 'Music API',
@@ -15,5 +15,5 @@ app.doc('/doc', {
 app.route('/health', healthRoutes)
 
 app.get('/docs', Scalar({
-  url: '/doc'
+  url: '/docs.json'
 }))
