@@ -4,3 +4,8 @@ compatibility_date = "2024-04-03"
 
 [observability]
 enabled = true
+
+[[d1_databases]]
+binding = "music_api_db"
+database_name = "music-api-db"
+database_id = "a4d50117-e470-4c36-bd6f-5dd097e97b7b
