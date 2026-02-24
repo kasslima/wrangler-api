@@ -8,6 +8,20 @@
       "when": 1771879567440,
       "tag": "0000_small_moira_mactaggert",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1771938803920,
+      "tag": "0001_open_winter_soldier",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1771938973421,
+      "tag": "0002_wandering_glorian",
+      "breakpoints": true
     }
   ]
 }
