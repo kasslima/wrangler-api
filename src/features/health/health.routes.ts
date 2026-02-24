@@ -1,5 +1,4 @@
-import { createRoute } from '@hono/zod-openapi'
-import { OpenAPIHono } from '@hono/zod-openapi'
+import { createRoute, OpenAPIHono } from '@hono/zod-openapi'
 import { z } from 'zod'
 
 const healthRoutes = new OpenAPIHono()
