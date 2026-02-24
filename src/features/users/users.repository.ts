@@ -1,26 +1,21 @@
-import { drizzle } from 'drizzle-orm/d1'
 import { eq } from 'drizzle-orm'
 import { users } from '../../core/db/schema'
-import type { NewUser, User } from '../../core/db/types'
+import { userSchema, User } from './users.modal'
+import type { getDb } from '../../core/db/db'
 
-export async function createUser(db: D1Database, data: NewUser): Promise<User> {
-  const result = await drizzle(db)
-    .insert(users)
-    .values(data)
-    .returning()
+type Db = ReturnType<typeof getDb>
 
-  return result[0]
-}
 
-export async function updateUser(db: D1Database, id: number, data: Partial<NewUser>): Promise<User> {
-  const result = await drizzle(db)
-    .update(users)
-    .set({
-      ...data,
-      updatedAt: new Date().toISOString(),
-    })
-    .where(eq(users.id, id))
-    .returning()
+export function createUserRepository(db: Db) {
+  return {
+    async findByEmail(email: string): Promise<User | null> {
+      const result = await db.query.users.findFirst({
+        where: eq(users.email, email),
+      })
 
-  return result[0]
+      if (!result) return null
+
+      return userSchema.parse(result)
+    }
+  }
 }

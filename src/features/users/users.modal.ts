@@ -1,16 +1,16 @@
 import { z } from 'zod'
 
-export const createUserSchema = z.object({
-  firstName: z.string().min(2, 'Nome muito curto'),
-  lastName:  z.string().min(2, 'Sobrenome muito curto'),
-  email:     z.string().email('Email inválido'),
-  password:  z.string().min(8, 'Senha deve ter no mínimo 8 caracteres').optional(),
-  phone:     z.string().min(10, 'Celular inválido').optional(),
-  googleId:  z.string().optional(),
-  role:      z.enum(['student', 'teacher', 'admin']).default('student'),
+export const userSchema = z.object({
+  id: z.string(),
+  firstName: z.string(),
+  lastName: z.string(),
+  email: z.string().email(),
+  password: z.string().nullable(),
+  phone: z.string().nullable(),
+  googleId: z.string().nullable(),
+  role: z.string(),
+  createdAt: z.string().nullable(),
+  updatedAt: z.string().nullable(),
 })
 
-export const updateUserSchema = createUserSchema.partial().omit({ googleId: true })
-
-export type CreateUserDTO = z.infer<typeof createUserSchema>
-export type UpdateUserDTO = z.infer<typeof updateUserSchema>
+export type User = z.infer<typeof userSchema>
