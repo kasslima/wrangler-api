@@ -34,7 +34,6 @@ export function errorResponse(c: Context, status: ContentfulStatusCode, message:
 
 export function globalErrorHandler(err: Error, c: Context) {
     if (err instanceof ValidationError) {
-        console.log('ValidationError caught:', err.errors)
         return c.json({
             message: err.message,
             errors: err.errors
@@ -44,7 +43,7 @@ export function globalErrorHandler(err: Error, c: Context) {
     if (err instanceof HttpError) {
         return c.json({
             message: err.message
-        }, err.statusCode as any)
+        }, err.statusCode as ContentfulStatusCode)
     }
 
     console.error(`[Error] ${err.stack || err.message}`)

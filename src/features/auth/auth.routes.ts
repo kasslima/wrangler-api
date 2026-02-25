@@ -1,5 +1,6 @@
 import { createRoute, OpenAPIHono } from '@hono/zod-openapi'
-import { AuthSchema, RefreshTokenSchema, TokenResponseSchema, ApiResponseSchema, ErrorSchema } from './auth.model'
+import { AuthSchema, RefreshTokenSchema, TokenResponseSchema } from './auth.model'
+import { ApiResponseSchema, ErrorSchema } from '../../shared/models'
 import { authController } from './auth.controller'
 import type { AppEnv } from '../../shared/types'
 import { z } from 'zod'
