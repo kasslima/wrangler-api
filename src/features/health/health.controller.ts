@@ -13,7 +13,7 @@ export const healthController = {
 
         const result = {
             ...health,
-            environment: process.env.NODE_ENV || 'development'
+            environment: c.env.NODE_ENV ?? 'development'
         }
 
         return apiResponse(c, result, 'Health check realizado com sucesso')

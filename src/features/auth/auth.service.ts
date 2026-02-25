@@ -1,5 +1,5 @@
-import argon2 from 'argon2'
-import jwt from 'jsonwebtoken'
+import bcrypt from 'bcryptjs'
+import { SignJWT } from 'jose'
 import type { User } from '../users/users.model'
 import { UnauthorizedError } from '../../shared/middleware/error-handler'
 import type { TokenRepository } from './token.repository'
@@ -31,7 +31,14 @@ export function createAuthService(
       role: user.role,
     }
 
-    const accessToken = jwt.sign(payload, config.jwtSecret, { expiresIn: '15m' })
+    const secret = new TextEncoder().encode(config.jwtSecret)
+
+    const accessToken = await new SignJWT(payload)
+      .setProtectedHeader({ alg: 'HS256' })
+      .setIssuedAt()
+      .setExpirationTime('15m')
+      .sign(secret)
+
     const refreshToken = crypto.randomUUID()
     const expiresAt = new Date()
     expiresAt.setDate(expiresAt.getDate() + 7) // 7 days
@@ -55,7 +62,7 @@ export function createAuthService(
         throw new UnauthorizedError('Credenciais inválidas')
       }
 
-      const isValid = await argon2.verify(user.password, password)
+      const isValid = await bcrypt.compare(password, user.password)
 
       if (!isValid) {
         throw new UnauthorizedError('Credenciais inválidas')

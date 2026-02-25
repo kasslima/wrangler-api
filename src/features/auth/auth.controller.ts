@@ -30,6 +30,9 @@ export const authController = {
 
         const { email, password } = validation.data
 
+        console.log(c.env)
+        console.log(Object.keys(c.env))
+
         const db = getDb(c.env)
         const userRepo = createUserRepository(db)
         const tokenRepo = createTokenRepository(db)

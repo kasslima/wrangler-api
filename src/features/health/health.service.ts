@@ -7,8 +7,6 @@ export interface HealthService {
     check: () => Promise<{
         status: string
         database: { status: string; latency?: string }
-        uptime: number
-        memory: { rss: string; heapUsed: string }
         timestamp: string
     }>
 }
@@ -28,19 +26,11 @@ export function createHealthService(db: Db): HealthService {
                 dbStatus = 'error'
             }
 
-            const memory = process.memoryUsage()
-            const formatMB = (bytes: number) => `${Math.round(bytes / 1024 / 1024 * 100) / 100}MB`
-
             return {
                 status: dbStatus === 'ok' ? 'ok' : 'degraded',
                 database: {
                     status: dbStatus,
                     latency
-                },
-                uptime: process.uptime(),
-                memory: {
-                    rss: formatMB(memory.rss),
-                    heapUsed: formatMB(memory.heapUsed)
                 },
                 timestamp: new Date().toISOString()
             }
