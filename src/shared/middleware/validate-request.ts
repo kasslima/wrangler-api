@@ -15,13 +15,12 @@ export function validateBody<T>(body: unknown, schema: ZodSchema<T>): Validation
             errors: {
                 ...flattened.fieldErrors,
                 ...(flattened.formErrors.length > 0 && { _form: flattened.formErrors })
-            }
+            } as Record<string, string[]>
         }
     }
 
     return { success: true, data: result.data }
 }
-
 
 export function validateParams<T>(params: Record<string, string>, schema: ZodSchema<T>): ValidationResult<T> {
     const result = schema.safeParse(params)

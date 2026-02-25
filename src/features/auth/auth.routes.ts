@@ -1,138 +1,83 @@
 import { createRoute, OpenAPIHono } from '@hono/zod-openapi'
+import { AuthSchema, RefreshTokenSchema, TokenResponseSchema, ApiResponseSchema, ErrorSchema } from './auth.model'
+import { authController } from './auth.controller'
+import type { AppEnv } from '../../shared/types'
 import { z } from 'zod'
-import { AuthSchema } from './auth.model'
-import { getDb } from '../../core/db/db'
-import { createUserRepository } from '../users/users.repository'
-import { createAuthService } from './auth.service'
-import { validateBody } from '../../shared/middleware/validate-request'
-import { errorResponse } from '../../shared/middleware/api-response'
 
-const errorSchema = z.object({
-  message: z.string()
-})
-
-
-type AppEnv = {
-  Bindings: {
-    DB: D1Database
-    JWT_SECRET: string
-  }
-}
-
+// Sub-app de autenticação. 
 const authRoutes = new OpenAPIHono<AppEnv>()
-
 
 const loginRoute = createRoute({
   method: 'post',
   path: '/login',
-  request: {
-    body: {
-      content: {
-        'application/json': {
-          schema: AuthSchema
-        }
-      }
-    }
-  },
+  summary: 'Login de usuário',
+  // REMOVIDO: request body para evitar que o validador automático do Hono intercepte a requisição.
+  // A documentação do body agora é feita apenas via responses para manter o contrato visual no Swagger,
+  // mas a validação real ocorre manualmente no Controller para seguir o padrão solicitado.
   responses: {
     200: {
-      description: 'Login successful',
+      description: 'Login realizado com sucesso',
       content: {
         'application/json': {
-          schema: z.object({
-            token: z.string()
-          })
+          schema: ApiResponseSchema(TokenResponseSchema)
         }
       }
     },
     400: {
-      description: 'Invalid request body',
+      description: 'Dados inválidos',
       content: {
-        'application/json': { schema: errorSchema }
+        'application/json': { schema: ErrorSchema }
       }
     },
     401: {
-      description: 'Invalid credentials',
+      description: 'Credenciais inválidas',
       content: {
-        'application/json': { schema: errorSchema }
-      }
-    },
-    500: {
-      description: 'Internal server error',
-      content: {
-        'application/json': { schema: errorSchema }
+        'application/json': { schema: ErrorSchema }
       }
     }
   }
 })
 
-authRoutes.openapi(loginRoute, async (c) => {
-  try {
-    const body = c.req.valid('json')
-
-    const validation = validateBody(body, AuthSchema)
-    if (!validation.success) return errorResponse(400, validation.errors)
-
-    const db = getDb(c.env)
-    const userRepo = createUserRepository(db)
-    const authService = createAuthService(userRepo)
-
-    const result = await authService.login(validation.data.email, validation.data.password)
-
-    return c.json({ token: result.token }, 200)
-  } catch (err: any) {
-    if (err.message === 'Invalid credentials') {
-      return c.json({ message: err.message }, 401)
+const refreshRoute = createRoute({
+  method: 'post',
+  path: '/refresh',
+  summary: 'Renovar tokens',
+  responses: {
+    200: {
+      description: 'Token renovado com sucesso',
+      content: {
+        'application/json': {
+          schema: ApiResponseSchema(TokenResponseSchema)
+        }
+      }
+    },
+    401: {
+      description: 'Token inválido ou expirado',
+      content: {
+        'application/json': { schema: ErrorSchema }
+      }
     }
-    return c.json({ message: 'Internal server error' }, 500)
   }
 })
 
 const logoutRoute = createRoute({
   method: 'post',
   path: '/logout',
+  summary: 'Logout de usuário',
   responses: {
     200: {
-      description: 'Logout successful',
+      description: 'Logout realizado com sucesso',
       content: {
         'application/json': {
-          schema: z.object({
-            message: z.string()
-          })
+          schema: ApiResponseSchema(z.object({ message: z.string() }))
         }
       }
-    },
-    401: {
-      description: 'Unauthorized',
-      content: {
-        'application/json': { schema: errorSchema }
-      }
-    },
-    500: {
-      description: 'Internal server error',
-      content: {
-        'application/json': { schema: errorSchema }
-      }
     }
   }
 })
 
-authRoutes.openapi(logoutRoute, async (c) => {
-  try {
-    const db = getDb(c.env)
-    const userRepo = createUserRepository(db)
-    const authService = createAuthService(userRepo)
-
-    const token = c.req.header('Authorization')
-    const result = await authService.logout()
-
-    return c.json(result, 200)
-  } catch (err: any) {
-    if (err.message === 'Unauthorized') {
-      return c.json({ message: err.message }, 401)
-    }
-    return c.json({ message: 'Internal server error' }, 500)
-  }
-})
+authRoutes.openapi(loginRoute, (c) => authController.login(c))
+authRoutes.openapi(refreshRoute, (c) => authController.refresh(c))
+authRoutes.openapi(logoutRoute, (c) => authController.logout(c))
 
 export default authRoutes

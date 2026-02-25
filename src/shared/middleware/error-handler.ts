@@ -8,6 +8,13 @@ export class HttpError extends Error {
     }
 }
 
+export class ValidationError extends HttpError {
+    constructor(public readonly errors: Record<string, string[]>, message = "Dados inválidos") {
+        super(400, message)
+        this.name = "ValidationError"
+    }
+}
+
 export class NotFoundError extends HttpError {
     constructor(message = "Recurso não encontrado") {
         super(404, message)

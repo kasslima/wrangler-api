@@ -1,59 +1,55 @@
-import { HttpError } from "./error-handler"
+import { Context } from "hono"
+import { ContentfulStatusCode, StatusCode } from "hono/utils/http-status"
+import { HttpError, ValidationError } from "./error-handler"
 
 export interface ApiResponse<T> {
     result: T
     message: string
 }
 
-export function apiResponse<T>(data: T, message: string): Response {
-    return Response.json({
+export function apiResponse<T>(c: Context, data: T, message: string) {
+    return c.json({
         result: data,
         message
-    }, {
-        status: 200
-    })
+    }, 200)
 }
 
-export function createdResponse<T = unknown>(data: T, message: string): Response {
-    return Response.json({
+export function createdResponse<T = unknown>(c: Context, data: T, message: string) {
+    return c.json({
         result: data,
         message
-    }, {
-        status: 201
-    })
+    }, 201)
 }
 
-
-export function noContentResponse(): Response {
-    return new Response(null, {
-        status: 204
-    })
+export function noContentResponse(c: Context) {
+    return c.body(null, 204)
 }
 
-export function errorResponse(status: number, errors: Record<string, string[]>): Response {
-    return Response.json({
-        message: "Dados inválidos",
-        errors
-    }, {
-        status
-    })
+export function errorResponse(c: Context, status: ContentfulStatusCode, message: string, errors?: Record<string, string[]>) {
+    return c.json({
+        message,
+        ...(errors && { errors })
+    }, status)
 }
 
-export function handleError(error: unknown): Response {
-    if (error instanceof HttpError) {
-        return Response.json({
-            message: error.message
-        }, {
-            status: error.statusCode
-        })
+export function globalErrorHandler(err: Error, c: Context) {
+    if (err instanceof ValidationError) {
+        console.log('ValidationError caught:', err.errors)
+        return c.json({
+            message: err.message,
+            errors: err.errors
+        }, 400)
     }
 
-    console.error(error)
+    if (err instanceof HttpError) {
+        return c.json({
+            message: err.message
+        }, err.statusCode as any)
+    }
 
-    return Response.json({
+    console.error(`[Error] ${err.stack || err.message}`)
+
+    return c.json({
         message: "Erro interno do servidor"
-    }, {
-        status: 500
-    })
+    }, 500)
 }
-
