@@ -16,8 +16,11 @@ app.doc('/docs.json', {
   }
 })
 
+import genresRoutes from './features/genres/genres.routes'
+
 app.route('/health', healthRoutes)
 app.route('/auth', authRoutes)
+app.route('/genres', genresRoutes)
 
 app.get('/docs', Scalar({
   url: '/docs.json'
