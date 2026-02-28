@@ -4,3 +4,5 @@ dist/
 .wrangler/
 .wrangler.toml.local
 seed.sql
+
+src/shared/middleware/auth.middleware.ts 
