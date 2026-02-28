@@ -53,7 +53,7 @@ export const songs = sqliteTable('songs', {
   genreId: text('genre_id').notNull().references(() => genres.id),
   title: text('title').notNull(),
   artist: text('artist').notNull(),
-  difficulty: text('difficulty').notNull(), // 'easy' | 'medium' | 'hard'
+  difficulty: text('difficulty', { enum: ['easy', 'medium', 'hard'] }).notNull(),
   bpm: integer('bpm').notNull(),
   durationMs: integer('duration_ms').notNull(),
   status: text('status').notNull().default('pending'), // 'pending' | 'published' | 'rejected'

@@ -4,5 +4,6 @@ dist/
 .wrangler/
 .wrangler.toml.local
 seed.sql
+
 src/shared/middleware/validate-request.test.ts
-src/shared/middleware/auth.middleware.ts
+
