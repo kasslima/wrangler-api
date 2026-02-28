@@ -37,8 +37,8 @@ export const RefreshTokenSchema = z.object({
 export type RefreshTokenInput = z.infer<typeof RefreshTokenSchema>
 
 export const TokenResponseSchema = z.object({
-    accessToken: z.string(),
-    refreshToken: z.string()
+    accessToken: z.string()
 })
 
 export type TokenResponse = z.infer<typeof TokenResponseSchema>
+
