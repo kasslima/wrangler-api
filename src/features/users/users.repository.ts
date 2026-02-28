@@ -26,6 +26,12 @@ export function createUserRepository(db: Db) {
       if (!result) return null
 
       return userSchema.parse(result)
+      return userSchema.parse(result)
+    },
+
+    async create(user: Omit<User, 'createdAt' | 'updatedAt'>): Promise<User> {
+      const result = await db.insert(users).values(user).returning()
+      return userSchema.parse(result[0])
     }
   }
 }

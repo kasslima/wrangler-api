@@ -61,6 +61,56 @@ const refreshRoute = createRoute({
   }
 })
 
+const registerRoute = createRoute({
+  method: 'post',
+  path: '/register',
+  summary: 'Cadastro de usuário',
+  responses: {
+    200: {
+      description: 'Cadastro realizado com sucesso',
+      content: {
+        'application/json': {
+          schema: ApiResponseSchema(TokenResponseSchema)
+        }
+      }
+    },
+    400: {
+      description: 'Dados inválidos',
+      content: {
+        'application/json': { schema: ErrorSchema }
+      }
+    },
+    409: {
+      description: 'E-mail já cadastrado',
+      content: {
+        'application/json': { schema: ErrorSchema }
+      }
+    }
+  }
+})
+
+const googleAuthRoute = createRoute({
+  method: 'post',
+  path: '/google',
+  summary: 'Login ou cadastro de usuário com Google',
+  responses: {
+    200: {
+      description: 'Autenticação com Google realizada com sucesso',
+      content: {
+        'application/json': {
+          schema: ApiResponseSchema(TokenResponseSchema)
+        }
+      }
+    },
+    400: {
+      description: 'Dados inválidos',
+      content: {
+        'application/json': { schema: ErrorSchema }
+      }
+    }
+  }
+})
+
 const logoutRoute = createRoute({
   method: 'post',
   path: '/logout',
@@ -78,6 +128,8 @@ const logoutRoute = createRoute({
 })
 
 authRoutes.openapi(loginRoute, (c) => authController.login(c))
+authRoutes.openapi(registerRoute, (c) => authController.register(c))
+authRoutes.openapi(googleAuthRoute, (c) => authController.googleAuth(c))
 authRoutes.openapi(refreshRoute, (c) => authController.refresh(c))
 authRoutes.openapi(logoutRoute, (c) => authController.logout(c))
 

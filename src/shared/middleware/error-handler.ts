@@ -42,3 +42,10 @@ export class InternalServerError extends HttpError {
         this.name = "InternalServerError"
     }
 }
+
+export class ConflictError extends HttpError {
+    constructor(message = "Conflito") {
+        super(409, message)
+        this.name = "ConflictError"
+    }
+}
