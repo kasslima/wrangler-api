@@ -1,8 +1,9 @@
 import type { SongsRepository } from './songs.repository'
-import type { SongQuery, SongsPaginatedResponse } from './songs.model'
+import type { SongQuery, SongResponse, SongsPaginatedResponse } from './songs.model'
 
 export interface SongsService {
     getSongs: (query: SongQuery) => Promise<SongsPaginatedResponse>
+    getSongsById: (id: string) => Promise<SongResponse | null>
 }
 
 export function createSongsService(songsRepository: SongsRepository): SongsService {
@@ -20,6 +21,12 @@ export function createSongsService(songsRepository: SongsRepository): SongsServi
                 nextCursor: hasMore ? nextCursor : null,
                 hasMore
             }
+        },
+
+        async getSongsById(id: string) {
+            const item = await songsRepository.findById(id)
+
+            return item
         }
     }
 }

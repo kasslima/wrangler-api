@@ -1,7 +1,6 @@
 import { z } from '@hono/zod-openapi'
 import { CursorQuerySchema } from '../../shared/models'
 
-
 export const SongSchema = z.object({
   id: z.string().openapi({ example: 'song_stairway' }),
   songId: z.string().openapi({ example: 'song_rock' }),
@@ -40,8 +39,6 @@ export const SongSchema = z.object({
 
 export type Song = z.infer<typeof SongSchema>
 
-
-
 export const SongQuerySchema = CursorQuerySchema.extend({
   genre: z.string().optional().openapi({
     description: 'Filtrar músicas por gênero',
@@ -54,10 +51,7 @@ export const SongQuerySchema = CursorQuerySchema.extend({
   }),
 })
 
-
 export type SongQuery = z.infer<typeof SongQuerySchema>
-
-
 
 export const SongResponseSchema = z.object({
     id: z.string(),
@@ -77,8 +71,6 @@ export const SongResponseSchema = z.object({
 })
 
 export type SongResponse = z.infer<typeof SongResponseSchema>
-
-
 
 export const SongsPaginatedResponseSchema = z.object({
     data: z.array(SongResponseSchema),

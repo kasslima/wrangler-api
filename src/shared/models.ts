@@ -19,3 +19,11 @@ export const CursorQuerySchema = z.object({
         default: 10
     })
 })
+
+export const IdParamsSchema = z.object({
+    id: z.string().openapi({
+        description: 'ID do item',
+    })
+})
+
+
