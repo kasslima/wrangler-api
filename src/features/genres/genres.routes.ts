@@ -3,6 +3,7 @@ import { GenresPaginatedResponseSchema } from './genres.model'
 import { ApiResponseSchema, ErrorSchema, CursorQuerySchema } from '../../shared/models'
 import { genresController } from './genres.controller'
 import { authMiddleware } from '../../shared/middleware/auth.middleware'
+import { z } from '@hono/zod-openapi'
 import type { AppEnv } from '../../shared/types'
 
 const genresRoutes = new OpenAPIHono<AppEnv>()
@@ -14,10 +15,11 @@ const getAllRoute = createRoute({
     method: 'get',
     path: '/',
     summary: 'Listar gêneros com paginação via cursor',
-    // Usamos 'request' apenas para o Scalar exibir a documentação corretamente.
-    // A extração e validação do cursor será manipulada manualmente no Controller para evitar Hono error mapping.
     request: {
-        query: CursorQuerySchema
+        query: CursorQuerySchema,   
+        headers: z.object({
+            Authorization: z.string().openapi('Authorization')
+        })
     },
     responses: {
         200: {

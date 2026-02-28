@@ -12,9 +12,15 @@ const loginRoute = createRoute({
   method: 'post',
   path: '/login',
   summary: 'Login de usuário',
-  // REMOVIDO: request body para evitar que o validador automático do Hono intercepte a requisição.
-  // A documentação do body agora é feita apenas via responses para manter o contrato visual no Swagger,
-  // mas a validação real ocorre manualmente no Controller para seguir o padrão solicitado.
+  request: {
+    body: {
+      content: {
+        'application/json': {
+          schema: AuthSchema
+        }
+      }
+    }
+  },
   responses: {
     200: {
       description: 'Login realizado com sucesso',
