@@ -22,10 +22,7 @@ export const RegisterSchema = z.object({
 export type RegisterInput = z.infer<typeof RegisterSchema>
 
 export const GoogleAuthSchema = z.object({
-    firstName: z.string().min(1, 'Primeiro nome é obrigatório'),
-    lastName: z.string().min(1, 'Último nome é obrigatório'),
-    email: z.string().email('E-mail inválido'),
-    googleId: z.string().min(1, 'Google ID é obrigatório')
+    idToken: z.string().min(1, 'Token do Google é obrigatório')
 })
 
 export type GoogleAuthInput = z.infer<typeof GoogleAuthSchema>

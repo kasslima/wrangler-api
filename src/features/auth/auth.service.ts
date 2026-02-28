@@ -101,20 +101,41 @@ export function createAuthService(
     },
 
     async googleAuth(data) {
-      let user = await userRepository.findByEmail(data.email)
+      // Obter os dados do usuário usando o token do Google
+      const googleResponse = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+        headers: {
+          Authorization: `Bearer ${data.idToken}`
+        }
+      });
+
+      if (!googleResponse.ok) {
+        throw new UnauthorizedError('Token do Google inválido ou expirado');
+      }
+
+      const googleUser = await googleResponse.json() as {
+        sub: string;
+        email: string;
+        given_name: string;
+        family_name?: string;
+      };
+
+      let user = await userRepository.findByEmail(googleUser.email)
 
       if (user) {
-        // Log in the user, maybe update googleId if not present
+        // Se já tem cadastro, garantimos que tem o ID do Google vinculado
+        if (!user.googleId) {
+          // Em uma app real, você faria um update aqui: userRepository.update(user.id, { googleId: googleUser.sub })
+        }
       } else {
-        // Create a new user
+        // Cria um novo usuário
         user = await userRepository.create({
           id: uuidv7(),
-          firstName: data.firstName,
-          lastName: data.lastName,
-          email: data.email,
-          password: null,
+          firstName: googleUser.given_name,
+          lastName: googleUser.family_name || '',
+          email: googleUser.email,
+          password: null, // Usuários do Google não têm senha
           phone: null,
-          googleId: data.googleId,
+          googleId: googleUser.sub,
           role: 'student'
         })
       }

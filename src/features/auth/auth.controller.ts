@@ -45,8 +45,8 @@ export const authController = {
 
         setCookie(c, 'refreshToken', refreshToken, {
             httpOnly: true,
-            secure: true,
-            sameSite: 'Strict',
+            secure: false,
+            sameSite: 'Lax',
             path: '/',
             maxAge: 7 * 24 * 60 * 60 // 7 dias
         })
@@ -75,8 +75,8 @@ export const authController = {
 
         setCookie(c, 'refreshToken', refreshToken, {
             httpOnly: true,
-            secure: true,
-            sameSite: 'Strict',
+            secure: false,
+            sameSite: 'Lax',
             path: '/',
             maxAge: 7 * 24 * 60 * 60 // 7 dias
         })
@@ -105,8 +105,8 @@ export const authController = {
 
         setCookie(c, 'refreshToken', refreshToken, {
             httpOnly: true,
-            secure: true,
-            sameSite: 'Strict',
+            secure: false,
+            sameSite: 'Lax',
             path: '/',
             maxAge: 7 * 24 * 60 * 60 // 7 dias
         })
@@ -132,8 +132,8 @@ export const authController = {
 
         setCookie(c, 'refreshToken', result.refreshToken, {
             httpOnly: true,
-            secure: true,
-            sameSite: 'Strict',
+            secure: false,
+            sameSite: 'Lax',
             path: '/',
             maxAge: 7 * 24 * 60 * 60 // 7 dias
         })

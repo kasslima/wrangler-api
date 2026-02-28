@@ -10,3 +10,4 @@ enabled = true
 binding = "DB"
 database_name = "music-api-db"
 database_id = "a4d50117-e470-4c36-bd6f-5dd097e97b7b"
+migrations_dir = "drizzle"
