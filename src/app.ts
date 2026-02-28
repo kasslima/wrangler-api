@@ -1,11 +1,11 @@
-import { OpenAPIHono } from '@hono/zod-openapi'
 import { Scalar } from '@scalar/hono-api-reference'
 import { cors } from 'hono/cors'
 import healthRoutes from './features/health/health.routes'
 import authRoutes from './features/auth/auth.routes'
 import { globalErrorHandler } from './shared/middleware/api-response'
+import { createApp } from './shared/middleware/validate-request'
 
-export const app = new OpenAPIHono()
+export const app = createApp()
 
 app.use('*', cors({
   origin: 'http://localhost:5173',

@@ -4,9 +4,10 @@ import { ApiResponseSchema, ErrorSchema } from '../../shared/models'
 import { authController } from './auth.controller'
 import type { AppEnv } from '../../shared/types'
 import { z } from 'zod'
+import { createApp } from '../../shared/middleware/validate-request'
 
 // Sub-app de autenticação. 
-const authRoutes = new OpenAPIHono<AppEnv>()
+const authRoutes = createApp<AppEnv>()
 
 const loginRoute = createRoute({
   method: 'post',

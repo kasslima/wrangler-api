@@ -3,8 +3,9 @@ import { HealthResponseSchema } from './health.model'
 import { healthController } from './health.controller'
 import { ApiResponseSchema } from '../../shared/models'
 import type { AppEnv } from '../../shared/types'
+import { createApp } from '../../shared/middleware/validate-request'
 
-const healthRoutes = new OpenAPIHono<AppEnv>()
+const healthRoutes = createApp<AppEnv>()
 
 const healthRoute = createRoute({
   method: 'get',
