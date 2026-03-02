@@ -57,7 +57,7 @@ export const songNotes = sqliteTable('song_notes', {
   durationMs: integer('duration_ms').notNull(),
   type: text('type', { enum: ['note', 'chord', 'tab'] }).notNull(),
   value: text('value').notNull(),
-  finger: text('finger'), 
+  finger: text('finger'),
   createdAt: text('created_at').default(sql`(datetime('now'))`),
 })
 
@@ -78,9 +78,9 @@ export const userProgress = sqliteTable('user_progress', {
   userId: text('user_id').notNull().references(() => users.id),
   songId: text('song_id').notNull().references(() => songs.id),
   unlocked: integer('unlocked').notNull().default(0),
-  bestScore: integer('best_score').default(0),
-  bestAccuracy: real('best_accuracy').default(0),
-  totalSessions: integer('total_sessions').default(0),
+  bestScore: integer('best_score').notNull().default(0),
+  bestAccuracy: real('best_accuracy').notNull().default(0),
+  totalSessions: integer('total_sessions').notNull().default(0),
   lastPlayedAt: text('last_played_at'),
   createdAt: text('created_at').default(sql`(datetime('now'))`),
   updatedAt: text('updated_at').default(sql`(datetime('now'))`),

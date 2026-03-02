@@ -24,9 +24,11 @@ app.doc('/docs.json', {
 
 import genresRoutes from './features/genres/genres.routes'
 import songsRoutes from './features/songs/songs.routes'
+import usersRoutes from './features/users/users.routes'
 
 app.route('/health', healthRoutes)
 app.route('/auth', authRoutes)
+app.route('/users', usersRoutes)
 app.route('/genres', genresRoutes)
 app.route('/songs', songsRoutes)
 
